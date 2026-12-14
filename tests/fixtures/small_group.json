@@ -1,0 +1,15 @@
+{
+ "name": "10-B sinf",
+ "type": "private_supergroup",
+ "id": 123,
+ "messages": [
+  {"id": 1, "type": "service", "date": "2026-01-01T10:00:00", "actor": "Ali", "actor_id": "user1", "action": "invite_members", "text": ""},
+  {"id": 2, "type": "message", "date": "2025-12-31T23:59:00", "from": "Ali", "from_id": "user1", "text": "eski yil"},
+  {"id": 3, "type": "message", "date": "2026-01-01T00:30:00", "from": "Ali", "from_id": "user1", "text": "Yangi yil muborak! 🎄🎄"},
+  {"id": 4, "type": "message", "date": "2026-01-01T00:31:10", "from": "Дилноза", "from_id": "user2", "text": ["Sizga ham ", {"type": "bold", "text": "muborak"}, " 🎉"], "reply_to_message_id": 3},
+  {"id": 5, "type": "message", "date": "2026-03-08T12:00:00", "from": "Bobur", "from_id": "user3", "text": [{"type": "link", "text": "https://example.com"}]},
+  {"id": 6, "type": "message", "date": "2026-03-08T12:01:00", "from": null, "from_id": "user4", "text": "deleted account"},
+  {"id": 7, "type": "message", "date": "2026-03-08T12:02:00", "from": "Ali", "from_id": "user1", "text": "", "photo": "(File not included)"},
+  {"id": 8, "type": "message", "date": "2026-03-08T12:03:00", "from": "Kanal", "from_id": "channel99", "text": "post"}
+ ]
+}
