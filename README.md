@@ -1,13 +1,17 @@
 # Sarhisob
 
-A Telegram bot that turns a group chat export into a "Wrapped"-style 2026 recap: story-sized cards for total messages, top talkers, night owl, emoji of the year, word of the year, fastest replier and busiest day. Works in Uzbek, Russian and English.
+Group awards for 2026, inside Telegram. Add the bot to a group, members vote anonymously in private chat (joker of the year, always late, sticker king…), and the person who added the bot decides when the winners are revealed. Each winner gets a story-sized card posted in the group, plus group stats counted since the bot joined. Uzbek, Russian and English.
 
-## How people use it
-1. Telegram Desktop → open the group → ⋮ → **Export chat history** → untick media, format **JSON**.
-2. Send `result.json` to the bot.
-3. Get 6–8 cards, forward them to the group.
+## How it works
+- **Host** = whoever adds the bot to the group. The bot greets the group with two buttons: **Vote** and **Host panel**.
+- **Voting** opens the bot in private chat (so every voter starts the bot). Votes are anonymous, can be changed, and you can't vote for yourself. Candidates are people who wrote in the group since the bot joined, or who opened the vote link.
+- **Nominations**: 8 defaults per language. Anyone can suggest one; the host approves or rejects it. The host can also add or delete nominations (max 15).
+- **Reveal**: from the host panel, reveal the next award, reveal all, or pick a time (Dec 24 / Dec 28 / Dec 31 20:00 / Jan 1 00:00 Tashkent) or "only manually". Default: Dec 31 at 20:00.
+- After the last award: group stats cards (if 10+ messages were counted) and an "Add to your group" button.
+- `/sarhisob` in the group re-posts the vote buttons with the voter count. `/lang` switches language.
+- Extra: sending a Telegram Desktop JSON export to the bot in private chat gives a full-year stats recap.
 
-The uploaded file is deleted right after processing. The bot keeps only Telegram user ID, language, news consent, recap count and first-seen time.
+Privacy: message texts are never stored. The bot keeps counters only (messages per person, emoji and word tallies, messages per day), group member names and IDs for the ballot, and anonymous votes (never shown per person). Removing the bot from a group deletes that group's data.
 
 ## Run it
 1. Create a bot with [@BotFather](https://t.me/BotFather) (`/newbot`), copy the token.
@@ -18,7 +22,11 @@ The uploaded file is deleted right after processing. The bot keeps only Telegram
    cp .env.example .env   # put your token in BOT_TOKEN; .env is never committed
    python -m sarhisob.bot
    ```
-3. Optional BotFather setup: `/setcommands` → `start - Boshlash` and `lang - Til / Язык / Language`.
+3. **Required BotFather setup** (once):
+   - `/setprivacy` → pick your bot → **Disable** (otherwise the bot can't see group messages). Groups that added the bot *before* this need to remove and re-add it.
+   - `/setjoingroups` → **Enable**.
+   - `/setcommands` → `sarhisob - Ovoz berish / Голосовать / Vote` and `lang - Til / Язык / Language`.
+   The bot logs a warning at startup if privacy mode is still on.
 
 ## Tests
 ```bash
@@ -27,5 +35,5 @@ pytest -q
 ```
 
 ## Layout
-- `sarhisob/parse.py` reads the export, `stats.py` counts, `cards.py` draws, `texts.py` holds all copy, `db.py` the user table, `bot.py` the Telegram handlers.
+- `bot.py` Telegram handlers · `awards.py` nominations/votes/reveal time · `live.py` live group counters · `cards.py` card images · `texts.py` all copy (uz/ru/en) · `db.py` user table · `parse.py` + `stats.py` + `pipeline.py` export recap · `schedule.py` Tashkent time.
 - Fonts: Montserrat (OFL, see `assets/fonts/OFL.txt`) and Noto Color Emoji (OFL).

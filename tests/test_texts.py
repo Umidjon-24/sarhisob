@@ -23,3 +23,16 @@ def test_format_args():
 
 def test_unknown_lang_falls_back_to_uz():
     assert t("xx", "welcome") == t("uz", "welcome")
+
+
+def test_default_nominations_and_when():
+    from datetime import datetime
+
+    from sarhisob.texts import default_nominations, format_when
+    for lang in LANGS:
+        assert len(default_nominations(lang)) == 8
+    d = datetime(2026, 12, 31, 20, 0)
+    assert format_when(d, "uz") == "31-dekabr, 20:00"
+    assert format_when(d, "ru") == "31 декабря, 20:00"
+    assert format_when(d, "en") == "December 31, 20:00"
+    assert format_when(None, "en") == t("en", "when_manual")

@@ -195,3 +195,21 @@ def render_cards(stats: Stats, lang: str, bot_username: str) -> list[bytes]:
     add([("🎄", 300, WHITE, True, 60), (t(lang, "c_final"), 90, GOLD, True, 40),
          (t(lang, "c_final_sub", group=fit_name(stats.group or "", 30)), 56, WHITE, False, 0)])
     return cards
+
+
+def award_lines(title: str, results: list[tuple[str, int]], total: int, lang: str):
+    lines = [(title, 76, GOLD, True, 60), ("🏆", 240, WHITE, True, 50)]
+    if not results or total == 0:
+        lines.append((t(lang, "c_award_nobody"), 64, SOFT, False, 0))
+        return lines
+    top = results[0][1]
+    winners = [name for name, n in results if n == top]
+    lines.append((" & ".join(fit_name(w, 16) for w in winners[:3]), 110, WHITE, True, 30))
+    lines.append((t(lang, "c_award_sub", p=round(100 * top / total), n=total), 50, SOFT, False, 80))
+    for name, n in results[len(winners):len(winners) + 2]:
+        lines.append((t(lang, "c_award_runner", name=fit_name(name), p=round(100 * n / total)), 48, SOFT, False, 16))
+    return lines
+
+
+def render_award_card(title: str, results: list[tuple[str, int]], total: int, lang: str, bot_username: str) -> bytes:
+    return _card(award_lines(title, results, total, lang), bot_username)

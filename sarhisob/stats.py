@@ -33,7 +33,11 @@ class Stats:
     busiest_day: tuple[date, int] | None = None
 
 
-def _words(text: str):
+def extract_emojis(text: str) -> list[str]:
+    return [e["emoji"] for e in emoji.emoji_list(text)]
+
+
+def extract_words(text: str):
     text = _MENTION.sub(" ", _URL.sub(" ", text))
     text = _APOS.sub("'", text).lower()
     for w in _WORD.findall(text):
@@ -58,9 +62,8 @@ def compute_stats(group: str, msgs: list[Msg]) -> Stats:
         if m.date.hour < 5:
             night[m.author_id] += 1
         if m.text:
-            for e in emoji.emoji_list(m.text):
-                emojis[e["emoji"]] += 1
-            words.update(_words(m.text))
+            emojis.update(extract_emojis(m.text))
+            words.update(extract_words(m.text))
         orig = by_id.get(m.reply_to) if m.reply_to is not None else None
         if orig and orig.author_id != m.author_id:
             delta = (m.date - orig.date).total_seconds()

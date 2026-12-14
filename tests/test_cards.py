@@ -53,3 +53,26 @@ def test_long_name_is_truncated():
 @pytest.mark.parametrize("secs,lang,want", [(42.0, "en", "42 sec"), (150.0, "en", "3 min"), (7200.0, "uz", "2 soat"), (59.6, "ru", "1 мин")])
 def test_format_duration(secs, lang, want):
     assert format_duration(secs, lang) == want
+
+
+def test_award_card_with_winner_and_runners():
+    from sarhisob.cards import award_lines, render_award_card
+    res = [("Vali", 6), ("Ali", 3), ("Gani", 1)]
+    lines = award_lines("Hazilkash 😂", res, 10, "uz")
+    texts = [l[0] for l in lines]
+    assert "Vali" in texts and "60% ovoz · 10 kishi ovoz berdi" in texts
+    assert "Ali — 30%" in texts and "Gani — 10%" in texts
+    png = render_award_card("Hazilkash 😂", res, 10, "uz", "SarhisobBot")
+    assert Image.open(io.BytesIO(png)).size == (1080, 1920)
+
+
+def test_award_card_nobody_voted():
+    from sarhisob.cards import award_lines
+    texts = [l[0] for l in award_lines("X", [], 0, "en")]
+    assert "Nobody voted 🤷" in texts
+
+
+def test_award_card_tie_shows_both_winners():
+    from sarhisob.cards import award_lines
+    texts = [l[0] for l in award_lines("X", [("A", 2), ("B", 2)], 4, "en")]
+    assert "A & B" in texts
