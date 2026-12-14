@@ -15,8 +15,7 @@ The uploaded file is deleted right after processing. The bot keeps only Telegram
    ```bash
    python3 -m venv .venv && . .venv/bin/activate
    pip install -r requirements.txt
-   cp .env.example .env   # put your token in BOT_TOKEN
-   export $(grep -v '^#' .env | xargs)
+   cp .env.example .env   # put your token in BOT_TOKEN; .env is never committed
    python -m sarhisob.bot
    ```
 3. Optional BotFather setup: `/setcommands` → `start - Boshlash` and `lang - Til / Язык / Language`.

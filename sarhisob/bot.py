@@ -16,6 +16,7 @@ from aiogram.types import (BufferedInputFile, CallbackQuery, InlineKeyboardButto
                            InputMediaPhoto, Message)
 
 from .db import UserDB
+from .env import load_env_file
 from .parse import NotAGroupExport
 from .pipeline import EmptyExport, make_recap
 from .texts import LANGS, pick_lang, t
@@ -135,7 +136,10 @@ async def on_other(msg: Message) -> None:
 async def main() -> None:
     global db, BOT_USERNAME
     logging.basicConfig(level=logging.INFO)
-    token = os.environ["BOT_TOKEN"]
+    load_env_file()
+    token = os.environ.get("BOT_TOKEN")
+    if not token:
+        raise SystemExit("BOT_TOKEN is missing: put it in a .env file (see .env.example)")
     db = UserDB(os.getenv("DB_PATH", "sarhisob.db"))
     bot = Bot(token, default=DefaultBotProperties(parse_mode=ParseMode.HTML))
     BOT_USERNAME = (await bot.get_me()).username
